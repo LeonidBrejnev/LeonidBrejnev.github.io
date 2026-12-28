@@ -982,6 +982,54 @@
       border-color: var(--accent-light);
       background: rgba(255, 255, 255, 0.11);
     }
+    .field input.is-invalid,
+    .field textarea.is-invalid {
+      border-color: #f87171;
+      background: rgba(248, 113, 113, 0.08);
+    }
+
+    .field-error {
+      font-size: 0.8rem;
+      color: #fca5a5;
+      line-height: 1.35;
+    }
+
+    .hp-field {
+      display: none !important;
+    }
+
+    .form-status {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      border: 1px solid transparent;
+    }
+    .form-status[hidden] {
+      display: none;
+    }
+    .form-status.is-success {
+      background: rgba(14, 124, 123, 0.22);
+      border-color: rgba(126, 224, 220, 0.45);
+      color: #d7fbf9;
+    }
+    .form-status.is-error {
+      background: rgba(220, 38, 38, 0.18);
+      border-color: rgba(248, 113, 113, 0.5);
+      color: #fee2e2;
+    }
+    .form-status a {
+      color: var(--accent-light);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .btn:disabled {
+      opacity: 0.68;
+      cursor: not-allowed;
+      transform: none;
+    }
 
     .form-actions {
       display: flex;
@@ -1889,34 +1937,49 @@
             </div>
           </div>
 
-          <form class="contact-form" id="contactForm" novalidate>
+          <form class="contact-form" id="contactForm" action="https://formsubmit.co/moundemnsangoupaulleonid@gmail.com" method="POST" novalidate>
             <h3>Envoyer un message rapide</h3>
 
+            <!-- Protection anti-spam (honeypot) & mise en forme e-mail -->
+            <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <input type="hidden" name="_template" value="table" />
+
             <div class="field">
-              <label for="senderName">Nom ou organisation</label>
-              <input type="text" id="senderName" name="name" placeholder="Votre nom / école / entreprise" required />
+              <label for="senderName">Nom complet <span aria-hidden="true">*</span></label>
+              <input type="text" id="senderName" name="name" placeholder="Ex. Marie Kamdem / Entreprise" autocomplete="name" aria-describedby="err-name" required />
+              <p class="field-error" id="err-name" role="alert" hidden></p>
             </div>
 
             <div class="field">
-              <label for="senderSubject">Objet</label>
-              <input type="text" id="senderSubject" name="subject" placeholder="Ex. Tableau de bord Power BI, intégration logiciel..." required />
+              <label for="senderEmail">Adresse e-mail <span aria-hidden="true">*</span></label>
+              <input type="email" id="senderEmail" name="email" placeholder="votre.nom@exemple.com" autocomplete="email" aria-describedby="err-email" required />
+              <p class="field-error" id="err-email" role="alert" hidden></p>
             </div>
 
             <div class="field">
-              <label for="senderMessage">Votre besoin</label>
-              <textarea id="senderMessage" name="message" rows="4" placeholder="Décrivez brièvement votre projet ou le poste proposé..." required></textarea>
+              <label for="senderSubject">Objet <span aria-hidden="true">*</span></label>
+              <input type="text" id="senderSubject" name="_subject" placeholder="Ex. Tableau de bord Power BI, intégration logiciel..." aria-describedby="err-subject" required />
+              <p class="field-error" id="err-subject" role="alert" hidden></p>
             </div>
+
+            <div class="field">
+              <label for="senderMessage">Message <span aria-hidden="true">*</span></label>
+              <textarea id="senderMessage" name="message" rows="4" placeholder="Décrivez brièvement votre projet ou le poste proposé..." aria-describedby="err-message" required></textarea>
+              <p class="field-error" id="err-message" role="alert" hidden></p>
+            </div>
+
+            <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
 
             <div class="form-actions">
+              <button type="submit" class="btn btn-accent" id="submitBtn">Envoyer le message</button>
               <button type="button" class="btn btn-whatsapp" id="sendWhatsappBtn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
                 </svg>
                 <span>Envoyer sur WhatsApp</span>
               </button>
-              <button type="submit" class="btn btn-outline-light">Envoyer par email</button>
             </div>
-            <p class="form-note">Choisissez WhatsApp ou votre messagerie email : votre message est pré-rempli automatiquement.</p>
+            <p class="form-note">Votre message est envoyé directement à ma boîte Gmail, sans quitter cette page. Champs marqués * obligatoires.</p>
           </form>
         </div>
       </div>
@@ -2082,42 +2145,231 @@
         });
       }
 
-      // Lecture et validation du formulaire (email ou WhatsApp)
-      function getFormData() {
-        var name = document.getElementById("senderName").value.trim();
-        var subject = document.getElementById("senderSubject").value.trim();
-        var message = document.getElementById("senderMessage").value.trim();
-        if (!name || !subject || !message) {
-          showToast("Veuillez remplir les 3 champs avant d'envoyer.");
+      // Validation & envoi AJAX FormSubmit (sans serveur ni clé secrète)
+      var CONTACT_EMAIL = "moundemnsangoupaulleonid@gmail.com";
+      var FORMSUBMIT_AJAX_URL = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
+
+      var form = document.getElementById("contactForm");
+      var submitBtn = document.getElementById("submitBtn");
+      var formStatus = document.getElementById("formStatus");
+      var fName = document.getElementById("senderName");
+      var fEmail = document.getElementById("senderEmail");
+      var fSubject = document.getElementById("senderSubject");
+      var fMessage = document.getElementById("senderMessage");
+      var fHoney = form ? form.querySelector('input[name="_honey"]') : null;
+
+      var errorEls = {
+        name: document.getElementById("err-name"),
+        email: document.getElementById("err-email"),
+        subject: document.getElementById("err-subject"),
+        message: document.getElementById("err-message")
+      };
+
+      function setFieldError(inputEl, errEl, msg) {
+        if (!inputEl || !errEl) return;
+        if (msg) {
+          inputEl.classList.add("is-invalid");
+          inputEl.setAttribute("aria-invalid", "true");
+          errEl.textContent = msg;
+          errEl.hidden = false;
+        } else {
+          inputEl.classList.remove("is-invalid");
+          inputEl.removeAttribute("aria-invalid");
+          errEl.textContent = "";
+          errEl.hidden = true;
+        }
+      }
+
+      function clearAllErrors() {
+        setFieldError(fName, errorEls.name, "");
+        setFieldError(fEmail, errorEls.email, "");
+        setFieldError(fSubject, errorEls.subject, "");
+        setFieldError(fMessage, errorEls.message, "");
+      }
+
+      function hideFormStatus() {
+        if (!formStatus) return;
+        formStatus.hidden = true;
+        formStatus.className = "form-status";
+        formStatus.textContent = "";
+      }
+
+      function showFormSuccess(text) {
+        if (!formStatus) return;
+        formStatus.className = "form-status is-success";
+        formStatus.setAttribute("role", "status");
+        formStatus.textContent = text;
+        formStatus.hidden = false;
+      }
+
+      function buildMailtoFallback(data) {
+        var body = "Bonjour Paul Léonid,\n\n"
+          + data.message
+          + "\n\n—\n" + data.name
+          + (data.email ? "\n" + data.email : "");
+        return "mailto:" + CONTACT_EMAIL
+          + "?subject=" + encodeURIComponent(data.subject || "Contact depuis le portfolio")
+          + "&body=" + encodeURIComponent(body);
+      }
+
+      function showFormError(text, data) {
+        if (!formStatus) return;
+        formStatus.className = "form-status is-error";
+        formStatus.setAttribute("role", "alert");
+        formStatus.textContent = text + " ";
+        var fallbackLink = document.createElement("a");
+        fallbackLink.href = buildMailtoFallback(data);
+        fallbackLink.textContent = "Ouvrir ma messagerie (mailto)";
+        formStatus.appendChild(fallbackLink);
+        formStatus.appendChild(document.createTextNode("."));
+        formStatus.hidden = false;
+      }
+
+      function validateForm(requireEmail) {
+        var name = fName ? fName.value.trim() : "";
+        var email = fEmail ? fEmail.value.trim() : "";
+        var subject = fSubject ? fSubject.value.trim() : "";
+        var message = fMessage ? fMessage.value.trim() : "";
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        var firstInvalid = null;
+
+        if (!name) {
+          setFieldError(fName, errorEls.name, "Veuillez saisir votre nom complet.");
+          firstInvalid = firstInvalid || fName;
+        } else if (name.length < 2) {
+          setFieldError(fName, errorEls.name, "Le nom doit contenir au moins 2 caractères.");
+          firstInvalid = firstInvalid || fName;
+        } else {
+          setFieldError(fName, errorEls.name, "");
+        }
+
+        if (requireEmail || email) {
+          if (!email) {
+            setFieldError(fEmail, errorEls.email, "Veuillez saisir votre adresse e-mail.");
+            firstInvalid = firstInvalid || fEmail;
+          } else if (!emailPattern.test(email)) {
+            setFieldError(fEmail, errorEls.email, "Veuillez saisir une adresse e-mail valide (ex. nom@domaine.com).");
+            firstInvalid = firstInvalid || fEmail;
+          } else {
+            setFieldError(fEmail, errorEls.email, "");
+          }
+        } else {
+          setFieldError(fEmail, errorEls.email, "");
+        }
+
+        if (!subject) {
+          setFieldError(fSubject, errorEls.subject, "Veuillez indiquer l'objet de votre message.");
+          firstInvalid = firstInvalid || fSubject;
+        } else if (subject.length < 3) {
+          setFieldError(fSubject, errorEls.subject, "L'objet doit contenir au moins 3 caractères.");
+          firstInvalid = firstInvalid || fSubject;
+        } else {
+          setFieldError(fSubject, errorEls.subject, "");
+        }
+
+        if (!message) {
+          setFieldError(fMessage, errorEls.message, "Veuillez rédiger votre message.");
+          firstInvalid = firstInvalid || fMessage;
+        } else if (message.length < 10) {
+          setFieldError(fMessage, errorEls.message, "Votre message doit contenir au moins 10 caractères.");
+          firstInvalid = firstInvalid || fMessage;
+        } else {
+          setFieldError(fMessage, errorEls.message, "");
+        }
+
+        if (firstInvalid) {
+          firstInvalid.focus();
           return null;
         }
-        return { name: name, subject: subject, message: message };
+        return { name: name, email: email, subject: subject, message: message };
       }
+
+      [
+        [fName, errorEls.name],
+        [fEmail, errorEls.email],
+        [fSubject, errorEls.subject],
+        [fMessage, errorEls.message]
+      ].forEach(function (pair) {
+        if (!pair[0]) return;
+        pair[0].addEventListener("input", function () {
+          setFieldError(pair[0], pair[1], "");
+        });
+      });
 
       var whatsappBtn = document.getElementById("sendWhatsappBtn");
       if (whatsappBtn) {
         whatsappBtn.addEventListener("click", function () {
-          var data = getFormData();
+          hideFormStatus();
+          var data = validateForm(false);
           if (!data) return;
-          var text = "Bonjour Paul Léonid,\n\nObjet : " + data.subject + "\n" + data.message + "\n\n— " + data.name;
+          var text = "Bonjour Paul Léonid,\n\nObjet : " + data.subject + "\n" + data.message
+            + "\n\n— " + data.name + (data.email ? " (" + data.email + ")" : "");
           var url = "https://wa.me/237621602151?text=" + encodeURIComponent(text);
           window.open(url, "_blank", "noopener,noreferrer");
           showToast("Ouverture de WhatsApp…");
         });
       }
 
-      var form = document.getElementById("contactForm");
-      if (form) {
+      if (form && submitBtn) {
+        var defaultBtnLabel = submitBtn.textContent;
         form.addEventListener("submit", function (e) {
           e.preventDefault();
-          var data = getFormData();
+          hideFormStatus();
+
+          // Protection anti-spam honeypot
+          if (fHoney && fHoney.value) {
+            return;
+          }
+
+          var data = validateForm(true);
           if (!data) return;
-          var body = "Bonjour Paul Léonid,\n\n" + data.message + "\n\n—\n" + data.name;
-          var href = "mailto:moundemnsangoupaulleonid@gmail.com"
-            + "?subject=" + encodeURIComponent(data.subject)
-            + "&body=" + encodeURIComponent(body);
-          window.location.href = href;
-          showToast("Ouverture de votre messagerie…");
+
+          submitBtn.disabled = true;
+          submitBtn.setAttribute("aria-busy", "true");
+          submitBtn.textContent = "Envoi en cours...";
+
+          fetch(FORMSUBMIT_AJAX_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              name: data.name,
+              email: data.email,
+              _subject: data.subject,
+              message: data.message,
+              _template: "table",
+              _honey: ""
+            })
+          })
+            .then(function (response) {
+              return response.json().then(function (json) {
+                return { ok: response.ok, body: json };
+              }).catch(function () {
+                return { ok: response.ok, body: {} };
+              });
+            })
+            .then(function (res) {
+              var ok = res.ok && (res.body.success === "true" || res.body.success === true);
+              if (ok) {
+                form.reset();
+                clearAllErrors();
+                showFormSuccess("Merci ! Votre message a bien été envoyé. Je vous répondrai rapidement.");
+                showToast("Message envoyé avec succès !");
+              } else {
+                var detail = (res.body && res.body.message) ? " (" + res.body.message + ")" : "";
+                showFormError("L'envoi n'a pas abouti pour le moment" + detail + ". Vos informations sont conservées — vous pouvez réessayer ou envoyer votre message directement :", data);
+              }
+            })
+            .catch(function () {
+              showFormError("Impossible de contacter le serveur d'envoi (vérifiez votre connexion). Vos informations sont conservées — vous pouvez réessayer ou :", data);
+            })
+            .finally(function () {
+              submitBtn.disabled = false;
+              submitBtn.removeAttribute("aria-busy");
+              submitBtn.textContent = defaultBtnLabel;
+            });
         });
       }
     })();
