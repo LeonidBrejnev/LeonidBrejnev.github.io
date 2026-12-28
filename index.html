@@ -8,32 +8,35 @@
   <meta name="theme-color" content="#0b1b34" />
   <style>
     /* =======================================================
-       Variables — Palette sobre : bleu nuit, blanc, sarcelle
+       Variables — Sobre & lisible : bleu nuit, blanc, sarcelle
        ======================================================= */
     :root {
       --navy: #0b1b34;
       --navy-2: #12284a;
       --navy-3: #1b3863;
       --accent: #0e7c7b;
-      --accent-dark: #0a605f;
-      --accent-soft: #e7f4f3;
+      --accent-dark: #095c5b;
+      --accent-soft: #e6f4f3;
+      --accent-light: #7ee0dc;
       --bg: #ffffff;
-      --bg-alt: #f5f7fa;
-      --text: #1c2430;
-      --text-muted: #526071;
-      --border: #dfe5ec;
-      --border-strong: #c8d2de;
-      --radius: 10px;
+      --bg-alt: #f4f7fa;
+      --surface: #ffffff;
+      --text: #1b2430;
+      --text-muted: #506072;
+      --border: #dce3ec;
+      --border-strong: #c4d0de;
+      --radius-sm: 8px;
+      --radius: 12px;
       --radius-lg: 16px;
       --shadow-sm: 0 1px 3px rgba(11, 27, 52, 0.06);
-      --shadow-md: 0 10px 28px rgba(11, 27, 52, 0.08);
+      --shadow-md: 0 10px 26px rgba(11, 27, 52, 0.09);
       --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --container: 1080px;
       --header-h: 64px;
     }
 
     /* =======================================================
-       Base & Reset (mobile-first, ultra-léger)
+       Reset & Base (mobile-first, léger, accessible)
        ======================================================= */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -41,7 +44,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--header-h) + 16px);
+      scroll-padding-top: calc(var(--header-h) + 18px);
       -webkit-text-size-adjust: 100%;
     }
 
@@ -49,9 +52,10 @@
       margin: 0;
       font-family: var(--font);
       font-size: 1rem;
-      line-height: 1.65;
+      line-height: 1.62;
       color: var(--text);
       background: var(--bg);
+      -webkit-font-smoothing: antialiased;
     }
 
     h1, h2, h3, h4, p, ul, ol {
@@ -68,23 +72,24 @@
       color: inherit;
     }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
+    :focus-visible {
+      outline: 3px solid var(--accent-light);
+      outline-offset: 2px;
+    }
+
+    .section :focus-visible,
+    .section-alt :focus-visible {
+      outline-color: var(--accent);
     }
 
     .skip-link {
       position: absolute;
       left: -9999px;
       top: 0;
-      z-index: 300;
+      z-index: 400;
       background: var(--accent);
       color: #fff;
-      padding: 10px 16px;
+      padding: 12px 18px;
       font-weight: 600;
     }
     .skip-link:focus {
@@ -99,16 +104,27 @@
     }
 
     /* =======================================================
-       Navigation (mobile-first)
+       En-tête & Barre de progression de lecture
        ======================================================= */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 120;
       height: var(--header-h);
       background: var(--navy);
-      color: #ffffff;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 3px;
+      width: 0%;
+      background: var(--accent-light);
+      transition: width 0.08s linear;
+      pointer-events: none;
     }
 
     .nav-bar {
@@ -123,9 +139,9 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      min-height: 44px;
       font-weight: 700;
       font-size: 0.94rem;
-      letter-spacing: 0.01em;
       white-space: nowrap;
     }
 
@@ -137,7 +153,7 @@
       border-radius: 8px;
       background: var(--accent);
       color: #fff;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       flex-shrink: 0;
     }
@@ -150,78 +166,103 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 40px;
-      height: 40px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 8px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: var(--radius-sm);
       background: transparent;
       color: #fff;
       cursor: pointer;
     }
     .menu-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.1);
     }
     .menu-btn svg {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
     }
 
     .nav-desktop {
       display: none;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
     }
+
     .nav-desktop a {
-      padding: 7px 11px;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 11px;
       border-radius: 6px;
       font-size: 0.88rem;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.8);
       transition: color 0.15s ease, background-color 0.15s ease;
     }
-    .nav-desktop a:hover,
+    .nav-desktop a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
     .nav-desktop a.active {
       color: #fff;
-      background: rgba(255, 255, 255, 0.11);
+      font-weight: 600;
+    }
+    .nav-desktop a.active::after {
+      content: "";
+      position: absolute;
+      left: 11px;
+      right: 11px;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent-light);
     }
 
     .nav-mobile {
       background: var(--navy-2);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 10px 20px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 20px 16px;
       display: flex;
       flex-direction: column;
       gap: 2px;
+      box-shadow: var(--shadow-md);
     }
     .nav-mobile[hidden] {
       display: none;
     }
     .nav-mobile a {
-      padding: 11px 12px;
-      border-radius: 8px;
-      color: rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      color: rgba(255, 255, 255, 0.92);
       font-weight: 500;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
     }
-    .nav-mobile a:hover {
-      background: rgba(255, 255, 255, 0.08);
+    .nav-mobile a:hover,
+    .nav-mobile a.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
     }
 
     /* =======================================================
-       Boutons
+       Boutons (cibles tactiles >= 44px)
        ======================================================= */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 22px;
-      border-radius: 8px;
+      min-height: 46px;
+      padding: 11px 22px;
+      border-radius: var(--radius-sm);
       font-size: 0.95rem;
       font-weight: 600;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
       text-align: center;
     }
     .btn:active {
@@ -251,12 +292,12 @@
       border-color: #fff;
     }
 
-    .btn-navy {
-      background: var(--navy);
+    .btn-whatsapp {
+      background: #15803d;
       color: #fff;
     }
-    .btn-navy:hover {
-      background: var(--navy-2);
+    .btn-whatsapp:hover {
+      background: #166534;
     }
 
     .btn-full {
@@ -264,18 +305,18 @@
     }
 
     /* =======================================================
-       1. Accueil (Hero)
+       1. Accueil (Hero) + Bandeau Points clés
        ======================================================= */
     .hero {
-      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+      background: linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 100%);
       color: #fff;
-      padding: 48px 0 60px;
+      padding: 40px 0 68px;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 28px;
+      gap: 24px;
       align-items: center;
     }
 
@@ -285,83 +326,129 @@
 
     .hero-photo {
       display: block;
-      width: 132px;
-      height: 132px;
+      width: 120px;
+      height: 120px;
       object-fit: cover;
       object-position: center top;
       border-radius: 50%;
-      border: 3px solid rgba(126, 224, 220, 0.5);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      border: 3px solid rgba(126, 224, 220, 0.55);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
       background: var(--navy-2);
     }
 
     .hero-eyebrow {
       display: inline-block;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #7ee0dc;
-      margin-bottom: 16px;
+      color: var(--accent-light);
+      margin-bottom: 12px;
     }
 
     .hero-name {
-      font-size: clamp(1.95rem, 6vw, 3.2rem);
+      font-size: clamp(1.8rem, 5.8vw, 3rem);
       font-weight: 800;
-      line-height: 1.12;
+      line-height: 1.1;
       letter-spacing: -0.02em;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero-title {
-      font-size: clamp(1.05rem, 2.4vw, 1.32rem);
+      font-size: clamp(1.02rem, 2.2vw, 1.26rem);
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.9);
-      max-width: 44ch;
-      margin-bottom: 20px;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 46ch;
+      margin-bottom: 16px;
+      line-height: 1.45;
     }
 
     .hero-pitch {
-      font-size: 1.02rem;
-      line-height: 1.7;
+      font-size: 0.99rem;
+      line-height: 1.68;
       color: rgba(255, 255, 255, 0.78);
-      max-width: 60ch;
-      margin-bottom: 32px;
+      max-width: 58ch;
+      margin-bottom: 26px;
     }
 
     .hero-actions {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 32px;
+      gap: 10px;
+      margin-bottom: 22px;
     }
 
-    .hero-meta {
+    .hero-quick-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 22px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      gap: 8px 18px;
       font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.8);
     }
 
-    .hero-meta span {
+    .hero-quick-links a {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
+      min-height: 36px;
+      transition: color 0.15s ease;
     }
-    .hero-meta svg {
+    .hero-quick-links a:hover {
+      color: var(--accent-light);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .hero-quick-links svg {
       width: 16px;
       height: 16px;
-      color: #7ee0dc;
+      color: var(--accent-light);
+    }
+
+    /* Bandeau de repères rapides */
+    .highlights-wrap {
+      position: relative;
+      z-index: 5;
+      margin-top: -32px;
+      padding-bottom: 12px;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .highlight-item {
+      background: var(--surface);
+      padding: 16px 14px;
+      text-align: center;
+    }
+
+    .highlight-main {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+
+    .highlight-sub {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
     }
 
     /* =======================================================
        Sections génériques
        ======================================================= */
     .section {
-      padding: 64px 0;
+      padding: 56px 0;
     }
 
     .section-alt {
@@ -371,32 +458,33 @@
     }
 
     .section-head {
-      margin-bottom: 36px;
-      max-width: 62ch;
+      margin-bottom: 28px;
+      max-width: 64ch;
     }
 
     .section-kicker {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .section-title {
-      font-size: clamp(1.6rem, 3.5vw, 2.15rem);
+      font-size: clamp(1.5rem, 3.2vw, 2.05rem);
       font-weight: 800;
       line-height: 1.18;
       letter-spacing: -0.02em;
       color: var(--navy);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .section-subtitle {
       color: var(--text-muted);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
+      line-height: 1.6;
     }
 
     /* =======================================================
@@ -404,15 +492,16 @@
        ======================================================= */
     .about-card {
       background: var(--bg-alt);
+      border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
       border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-      padding: 28px 24px;
+      padding: 24px 20px;
       max-width: 78ch;
     }
 
     .about-card p {
-      font-size: 1.04rem;
-      line-height: 1.8;
+      font-size: 1.01rem;
+      line-height: 1.75;
       color: var(--text);
     }
 
@@ -420,51 +509,54 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 20px;
+      margin-top: 18px;
     }
 
     .pill {
       display: inline-block;
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 500;
+      font-size: 0.82rem;
+      font-weight: 600;
       background: #fff;
       border: 1px solid var(--border-strong);
       color: var(--navy);
     }
 
     /* =======================================================
-       3. Services
+       3. Services (orientés action vers #contact)
        ======================================================= */
     .services-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 16px;
     }
 
     .service-card {
-      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 26px 24px;
+      padding: 24px 22px;
       box-shadow: var(--shadow-sm);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.16s ease;
     }
     .service-card:hover {
       border-color: var(--accent);
       box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
     }
 
     .service-icon {
       display: grid;
       place-items: center;
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 10px;
       background: var(--accent-soft);
       color: var(--accent);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .service-icon svg {
       width: 22px;
@@ -472,7 +564,7 @@
     }
 
     .service-card h3 {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: var(--navy);
       margin-bottom: 8px;
@@ -480,9 +572,28 @@
     }
 
     .service-card p {
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       color: var(--text-muted);
-      line-height: 1.65;
+      line-height: 1.62;
+      flex: 1;
+      margin-bottom: 16px;
+    }
+
+    .service-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+      padding: 6px 0;
+      min-height: 36px;
+    }
+    .service-cta:hover {
+      color: var(--accent-dark);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     /* =======================================================
@@ -491,60 +602,72 @@
     .projects-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 20px;
+      gap: 18px;
     }
 
     .project-card {
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
       border-radius: var(--radius-lg);
-      padding: 26px 24px;
+      padding: 22px 20px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .project-head {
+    .project-top {
       display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 14px;
+      gap: 10px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
 
-    .project-head h3 {
-      font-size: 1.16rem;
+    .project-cat {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .project-top h3 {
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--navy);
+      line-height: 1.25;
     }
 
     .project-date {
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 700;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .project-detail-label {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--navy);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .project-detail p {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
-      line-height: 1.62;
+      line-height: 1.58;
     }
 
     .tech-list {
@@ -555,59 +678,60 @@
     }
 
     .tech-tag {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       color: var(--navy-2);
       background: var(--bg-alt);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 4px 10px;
+      padding: 4px 9px;
     }
 
     /* =======================================================
-       5. Parcours (frise chronologique)
+       5. Parcours (frise compacte & ultra-lisible)
        ======================================================= */
     .timeline {
       position: relative;
-      padding-left: 26px;
+      padding-left: 22px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 12px;
     }
 
     .timeline::before {
       content: "";
       position: absolute;
-      left: 7px;
-      top: 8px;
-      bottom: 8px;
+      left: 6px;
+      top: 10px;
+      bottom: 10px;
       width: 2px;
       background: var(--border-strong);
     }
 
     .timeline-item {
       position: relative;
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px 20px;
+      padding: 15px 18px;
       box-shadow: var(--shadow-sm);
     }
 
     .timeline-item::before {
       content: "";
       position: absolute;
-      left: -25px;
-      top: 22px;
-      width: 14px;
-      height: 14px;
+      left: -21px;
+      top: 20px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
-      background: var(--bg);
+      background: var(--surface);
       border: 3px solid var(--accent);
     }
 
     .timeline-item:first-child::before {
       background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
     }
 
     .timeline-period {
@@ -615,69 +739,69 @@
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .timeline-heading {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
       margin-bottom: 4px;
     }
 
-    .timeline-role {
-      font-size: 1.04rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 2px;
-    }
-
     .timeline-org {
-      font-size: 0.92rem;
       font-weight: 600;
       color: var(--text-muted);
-      margin-bottom: 6px;
     }
 
     .timeline-desc {
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       color: var(--text-muted);
-      line-height: 1.55;
+      line-height: 1.52;
     }
 
     /* =======================================================
-       6. Compétences (sans barres de pourcentage)
+       6. Compétences (groupées, sans barres de pourcentage)
        ======================================================= */
     .skills-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 16px;
     }
 
     .skill-group {
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 24px;
+      padding: 20px 22px;
       box-shadow: var(--shadow-sm);
     }
 
     .skill-group h3 {
-      font-size: 1.04rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--navy);
-      margin-bottom: 14px;
-      padding-bottom: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
       border-bottom: 2px solid var(--accent-soft);
     }
 
     .skill-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
     }
 
     .skill-tag {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 500;
       color: var(--text);
       background: var(--bg-alt);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 6px 11px;
+      padding: 5px 10px;
+      line-height: 1.35;
     }
 
     /* =======================================================
@@ -686,36 +810,36 @@
     .education-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 14px;
     }
 
     .edu-card {
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-top: 3px solid var(--navy);
       border-radius: var(--radius);
-      padding: 22px 22px 24px;
+      padding: 20px 22px;
       box-shadow: var(--shadow-sm);
     }
 
     .edu-year {
       display: inline-block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--accent);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .edu-card h3 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--navy);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       line-height: 1.35;
     }
 
     .edu-school {
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       color: var(--text-muted);
     }
 
@@ -725,11 +849,11 @@
     .contact-section {
       background: var(--navy);
       color: #fff;
-      padding: 64px 0 48px;
+      padding: 60px 0 48px;
     }
 
     .contact-section .section-kicker {
-      color: #7ee0dc;
+      color: var(--accent-light);
     }
 
     .contact-section .section-title {
@@ -743,13 +867,13 @@
     .contact-layout {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 28px;
+      gap: 24px;
     }
 
     .contact-cards {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .contact-card {
@@ -760,7 +884,7 @@
       background: var(--navy-2);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 14px 16px;
     }
 
     .contact-card-info {
@@ -769,52 +893,50 @@
 
     .contact-label {
       display: block;
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.73rem;
+      font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #7ee0dc;
-      margin-bottom: 3px;
+      color: var(--accent-light);
+      margin-bottom: 2px;
     }
 
     .contact-value {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 600;
       color: #fff;
       word-break: break-word;
     }
-
     .contact-value:hover {
       text-decoration: underline;
     }
 
     .copy-btn {
+      min-height: 36px;
       padding: 6px 12px;
       border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       background: transparent;
       color: #fff;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
     .copy-btn:hover {
       background: rgba(255, 255, 255, 0.1);
     }
-
-    .contact-cta-row {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 6px;
+    .copy-btn.copied {
+      background: var(--accent);
+      border-color: var(--accent);
     }
 
     .contact-form {
       background: var(--navy-2);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: var(--radius-lg);
-      padding: 24px 20px;
+      padding: 22px 20px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -823,28 +945,27 @@
     .contact-form h3 {
       font-size: 1.08rem;
       font-weight: 700;
-      margin-bottom: 2px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .field label {
       font-size: 0.84rem;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.9);
     }
 
     .field input,
     .field textarea {
       width: 100%;
       padding: 11px 13px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.07);
       color: #fff;
       font-size: 0.95rem;
       outline: none;
@@ -855,27 +976,29 @@
     }
     .field input:focus,
     .field textarea:focus {
-      border-color: #7ee0dc;
-      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--accent-light);
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .form-note {
       font-size: 0.8rem;
-      color: rgba(255, 255, 255, 0.65);
-    }
-
-    .placeholder-tag {
-      color: #f3c969;
-      font-weight: 600;
+      color: rgba(255, 255, 255, 0.66);
+      line-height: 1.45;
     }
 
     /* =======================================================
-       Pied de page
+       Pied de page & Bouton retour en haut
        ======================================================= */
     .site-footer {
       background: #071224;
-      color: rgba(255, 255, 255, 0.68);
-      padding: 22px 0;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 20px 0;
       font-size: 0.86rem;
     }
 
@@ -891,18 +1014,43 @@
       color: #fff;
     }
 
-    /* =======================================================
-       Toast
-       ======================================================= */
+    .to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 110;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: var(--navy);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: background-color 0.16s ease, opacity 0.2s ease, transform 0.2s ease;
+    }
+    .to-top:hover {
+      background: var(--accent);
+    }
+    .to-top[hidden] {
+      display: none;
+    }
+    .to-top svg {
+      width: 20px;
+      height: 20px;
+    }
+
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 20px;
+      bottom: 22px;
       transform: translateX(-50%);
-      z-index: 250;
-      background: var(--navy);
+      z-index: 300;
+      background: #071224;
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(126, 224, 220, 0.35);
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 0.88rem;
@@ -923,10 +1071,10 @@
         flex-direction: row;
         flex-wrap: wrap;
       }
-      .contact-cta-row {
+      .form-actions {
         flex-direction: row;
       }
-      .contact-cta-row .btn {
+      .form-actions .btn {
         flex: 1;
       }
     }
@@ -936,13 +1084,19 @@
         padding: 0 32px;
       }
       .hero {
-        padding: 84px 0 88px;
+        padding: 64px 0 84px;
+      }
+      .highlights {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .highlight-item {
+        padding: 18px 16px;
       }
       .section {
-        padding: 84px 0;
+        padding: 72px 0;
       }
       .about-card {
-        padding: 36px 40px;
+        padding: 32px 36px;
       }
       .services-grid,
       .projects-grid,
@@ -953,13 +1107,22 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .timeline {
-        padding-left: 34px;
+        padding-left: 28px;
       }
       .timeline-item {
-        padding: 22px 26px;
+        display: grid;
+        grid-template-columns: 148px minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+        padding: 18px 22px;
       }
       .timeline-item::before {
-        left: -33px;
+        left: -27px;
+        top: 23px;
+      }
+      .timeline-period {
+        padding-top: 2px;
+        margin-bottom: 0;
       }
       .footer-inner {
         flex-direction: row;
@@ -977,7 +1140,7 @@
         display: flex;
       }
       .hero-grid {
-        grid-template-columns: minmax(0, 1fr) 268px;
+        grid-template-columns: minmax(0, 1fr) 260px;
         gap: 48px;
       }
       .hero-photo-wrap {
@@ -985,21 +1148,21 @@
         justify-self: end;
       }
       .hero-photo {
-        width: 268px;
-        height: 268px;
+        width: 260px;
+        height: 260px;
         border-radius: 18px;
-        border: 3px solid rgba(126, 224, 220, 0.38);
+        border: 3px solid rgba(126, 224, 220, 0.4);
       }
       .skills-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .contact-layout {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-        gap: 40px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+        gap: 36px;
         align-items: start;
       }
       .contact-form {
-        padding: 28px;
+        padding: 26px 28px;
       }
     }
 
@@ -1007,10 +1170,15 @@
       html {
         scroll-behavior: auto;
       }
+      .scroll-progress,
+      .service-card,
+      .btn {
+        transition: none;
+      }
     }
 
     /* =======================================================
-       Impression / Téléchargement PDF propre (A4)
+       Impression / Export PDF propre (A4)
        ======================================================= */
     @media print {
       @page {
@@ -1018,15 +1186,16 @@
         margin: 12mm;
       }
       body {
-        font-size: 9.5pt;
-        line-height: 1.45;
+        font-size: 9.2pt;
+        line-height: 1.42;
         color: #111;
       }
       .site-header,
       .hero-actions,
+      .service-cta,
       .contact-form,
-      .contact-cta-row,
       .copy-btn,
+      .to-top,
       .site-footer,
       .toast {
         display: none !important;
@@ -1035,28 +1204,35 @@
       .contact-section {
         background: #fff !important;
         color: #111 !important;
-        padding: 12pt 0 !important;
+        padding: 10pt 0 !important;
         border-bottom: 1.5pt solid #0b1b34;
       }
       .hero-grid {
-        grid-template-columns: minmax(0, 1fr) 92pt;
-        gap: 18pt;
+        grid-template-columns: minmax(0, 1fr) 86pt;
+        gap: 16pt;
       }
       .hero-photo-wrap {
         order: 0;
         justify-self: end;
       }
       .hero-photo {
-        width: 92pt;
-        height: 92pt;
+        width: 86pt;
+        height: 86pt;
         border-radius: 8pt;
         border: 1.5pt solid #0b1b34;
         box-shadow: none;
       }
+      .highlights-wrap {
+        margin-top: 8pt;
+      }
+      .highlights {
+        box-shadow: none;
+        grid-template-columns: repeat(4, 1fr);
+      }
       .hero-name,
       .hero-title,
       .hero-pitch,
-      .hero-meta,
+      .hero-quick-links,
       .contact-section .section-title,
       .contact-section .section-subtitle,
       .contact-value,
@@ -1069,7 +1245,7 @@
       }
       .section,
       .section-alt {
-        padding: 12pt 0 !important;
+        padding: 10pt 0 !important;
         background: #fff !important;
         border: none !important;
       }
@@ -1088,7 +1264,7 @@
       .services-grid,
       .projects-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 10pt;
+        gap: 9pt;
       }
       .skills-grid,
       .education-grid {
@@ -1101,8 +1277,9 @@
 <body>
   <a class="skip-link" href="#accueil">Aller au contenu principal</a>
 
-  <!-- Menu de navigation -->
+  <!-- Barre de navigation -->
   <header class="site-header">
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     <div class="container nav-bar">
       <a href="#accueil" class="brand" aria-label="Retour à l'accueil">
         <span class="brand-mark" aria-hidden="true">PM</span>
@@ -1142,7 +1319,7 @@
     <section class="hero" id="accueil">
       <div class="container hero-grid">
         <div class="hero-content">
-          <span class="hero-eyebrow">Yaoundé, Cameroun · Interventions en Afrique centrale</span>
+          <span class="hero-eyebrow">Yaoundé, Cameroun · Afrique centrale</span>
           <h1 class="hero-name">MOUNDEM NSANGOU<br />Paul Léonid</h1>
           <p class="hero-title">Ingénieur des Travaux en Base de Données et Big Data, Intégrateur et Chef de Projet IT</p>
           <p class="hero-pitch">
@@ -1166,28 +1343,20 @@
             </button>
           </div>
 
-          <div class="hero-meta">
-            <span>
+          <div class="hero-quick-links" aria-label="Contacts directs">
+            <a href="https://wa.me/237621602151" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M12 6v6l4 2"></path>
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
               </svg>
-              Plus de 10 ans d'expérience
-            </span>
-            <span>
+              <span>WhatsApp : +237 621 60 21 51</span>
+            </a>
+            <a href="mailto:moundemnsangoupaulleonid@gmail.com">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
               </svg>
-              Yaoundé, Cameroun
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-              </svg>
-              Freelance depuis 2022
-            </span>
+              <span>moundemnsangoupaulleonid@gmail.com</span>
+            </a>
           </div>
         </div>
 
@@ -1204,6 +1373,30 @@
       </div>
     </section>
 
+    <!-- Bandeau repères clés (100% factuel) -->
+    <div class="highlights-wrap">
+      <div class="container">
+        <div class="highlights" aria-label="Repères clés">
+          <div class="highlight-item">
+            <span class="highlight-main">10+ ans</span>
+            <span class="highlight-sub">d'expérience IT &amp; Data</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-main">Freelance</span>
+            <span class="highlight-sub">depuis 2022</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-main">Cameroun &amp; Gabon</span>
+            <span class="highlight-sub">interventions terrain</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-main">Permis Cat. B</span>
+            <span class="highlight-sub">mobilité Yaoundé &amp; région</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- 2. À propos -->
     <section class="section" id="a-propos">
       <div class="container">
@@ -1214,7 +1407,7 @@
 
         <div class="about-card">
           <p>
-            Basé à Yaoundé, j'accompagne depuis plus de 10 ans des organisations au Cameroun et au Gabon dans leurs projets data, logiciels et systèmes d'information. Freelance depuis 2022, j'interviens aussi bien auprès d'écoles, d'hôpitaux, d'entreprises que d'associations, pour structurer leurs bases de données, concevoir des applications web utiles et produire des tableaux de bord exploitables. Mon parcours mêle développement, administration de bases de données, intégration de progiciels et gestion de projet, avec un souci constant de clarté et de fiabilité. Mon objectif est simple : livrer des solutions durables, documentées et faciles à prendre en main par vos équipes.
+            Basé à Yaoundé, j'accompagne depuis plus de 10 ans des organisations au Cameroun et au Gabon dans leurs projets data, logiciels et systèmes d'information. Freelance depuis 2022, j'interviens auprès d'écoles, d'hôpitaux, d'entreprises et d'associations pour structurer leurs bases de données, concevoir des applications web utiles et produire des tableaux de bord exploitables. Mon parcours allie développement, administration de bases de données, intégration de progiciels et gestion de projet. Mon objectif : livrer des solutions fiables, documentées et faciles à prendre en main par vos équipes.
           </p>
           <div class="about-tags" aria-label="Publics accompagnés">
             <span class="pill">Écoles &amp; établissements</span>
@@ -1233,7 +1426,7 @@
         <div class="section-head">
           <span class="section-kicker">Services</span>
           <h2 class="section-title">Ce que je peux réaliser pour vous</h2>
-          <p class="section-subtitle">Des prestations ciblées pour fiabiliser vos systèmes, automatiser le suivi et mieux décider à partir de vos données.</p>
+          <p class="section-subtitle">Cliquez sur un service pour pré-remplir directement votre demande de contact.</p>
         </div>
 
         <div class="services-grid">
@@ -1245,7 +1438,8 @@
               </svg>
             </div>
             <h3>Data analyse et tableaux de bord</h3>
-            <p>Collecte, nettoyage, analyse statistique et conception de tableaux de bord interactifs avec Power BI et R Shiny pour suivre vos indicateurs clés.</p>
+            <p>Collecte, nettoyage, analyse statistique et conception de tableaux de bord interactifs avec Power BI et R Shiny pour piloter vos indicateurs.</p>
+            <a href="#contact" class="service-cta" data-subject="Besoin : Data analyse et tableaux de bord (Power BI / R Shiny)">Discuter de ce besoin →</a>
           </article>
 
           <article class="service-card">
@@ -1257,7 +1451,8 @@
               </svg>
             </div>
             <h3>Bases de données et data warehouse</h3>
-            <p>Modélisation (Merise, UML), administration, sécurisation et centralisation de vos données au sein d'entrepôts de données performants (PostgreSQL, MySQL, SQL Server).</p>
+            <p>Modélisation (Merise, UML), administration, sécurisation et centralisation de vos données au sein d'entrepôts de données (PostgreSQL, MySQL, SQL Server).</p>
+            <a href="#contact" class="service-cta" data-subject="Besoin : Bases de données et data warehouse">Discuter de ce besoin →</a>
           </article>
 
           <article class="service-card">
@@ -1268,7 +1463,8 @@
               </svg>
             </div>
             <h3>Développement web</h3>
-            <p>Conception d'applications métiers sur mesure, portails de gestion interne et sites web avec Django, Flask, Vue.js, PHP et les CMS adaptés à vos besoins.</p>
+            <p>Applications métiers sur mesure, portails de gestion interne et sites web avec Django, Flask, Vue.js, PHP et les CMS adaptés à vos besoins.</p>
+            <a href="#contact" class="service-cta" data-subject="Besoin : Développement web (Django, Flask, Vue.js, PHP)">Discuter de ce besoin →</a>
           </article>
 
           <article class="service-card">
@@ -1280,7 +1476,8 @@
               </svg>
             </div>
             <h3>Intégration de logiciels et infrastructure réseau</h3>
-            <p>Déploiement de progiciels, administration Windows Server / Active Directory, réseaux, vidéosurveillance, documentation technique et formation des utilisateurs.</p>
+            <p>Déploiement de progiciels, administration Windows Server / Active Directory, réseaux, vidéosurveillance, documentation technique et formation.</p>
+            <a href="#contact" class="service-cta" data-subject="Besoin : Intégration de logiciels / infrastructure réseau">Discuter de ce besoin →</a>
           </article>
         </div>
       </div>
@@ -1292,13 +1489,16 @@
         <div class="section-head">
           <span class="section-kicker">Réalisations</span>
           <h2 class="section-title">Exemples de missions concrètes</h2>
-          <p class="section-subtitle">Projets menés au sein d'institutions, de structures de santé et d'entreprises au Cameroun et au Gabon.</p>
+          <p class="section-subtitle">Contexte, solution apportée et technologies mobilisées sur des projets au Cameroun et au Gabon.</p>
         </div>
 
         <div class="projects-grid">
           <article class="project-card">
-            <div class="project-head">
-              <h3>BEAC Centrale</h3>
+            <div class="project-top">
+              <div>
+                <span class="project-cat">Data &amp; BI</span>
+                <h3>BEAC Centrale</h3>
+              </div>
               <span class="project-date">Stage · 2022</span>
             </div>
             <div class="project-detail">
@@ -1320,13 +1520,16 @@
           </article>
 
           <article class="project-card">
-            <div class="project-head">
-              <h3>AMU Gabon et Cameroun</h3>
+            <div class="project-top">
+              <div>
+                <span class="project-cat">Santé · Intégration</span>
+                <h3>AMU Gabon et Cameroun</h3>
+              </div>
               <span class="project-date">2014 — 2017</span>
             </div>
             <div class="project-detail">
               <span class="project-detail-label">Contexte</span>
-              <p>Informatisation et déploiement du logiciel hospitalier GINFOCIS dans des centres hospitaliers au Gabon et plusieurs hôpitaux de référence au Cameroun.</p>
+              <p>Déploiement du logiciel hospitalier GINFOCIS dans des centres hospitaliers au Gabon et plusieurs hôpitaux de référence au Cameroun.</p>
             </div>
             <div class="project-detail">
               <span class="project-detail-label">Solution</span>
@@ -1344,13 +1547,16 @@
           </article>
 
           <article class="project-card">
-            <div class="project-head">
-              <h3>LEVI SARL</h3>
+            <div class="project-top">
+              <div>
+                <span class="project-cat">SI &amp; Web</span>
+                <h3>LEVI SARL</h3>
+              </div>
               <span class="project-date">2020 — 2022</span>
             </div>
             <div class="project-detail">
               <span class="project-detail-label">Contexte</span>
-              <p>Modernisation des outils internes, mise en place de la biométrie et pilotage d'une activité e-commerce dans le domaine biomédical.</p>
+              <p>Modernisation des outils internes, mise en place de la biométrie et pilotage d'une activité e-commerce dans le secteur biomédical.</p>
             </div>
             <div class="project-detail">
               <span class="project-detail-label">Solution</span>
@@ -1368,8 +1574,11 @@
           </article>
 
           <article class="project-card">
-            <div class="project-head">
-              <h3>MPIREN CONSULTING</h3>
+            <div class="project-top">
+              <div>
+                <span class="project-cat">Application Web</span>
+                <h3>MPIREN CONSULTING</h3>
+              </div>
               <span class="project-date">2018 — 2019</span>
             </div>
             <div class="project-detail">
@@ -1393,70 +1602,78 @@
       </div>
     </section>
 
-    <!-- 5. Parcours (frise chronologique) -->
+    <!-- 5. Parcours (frise compacte 2 colonnes sur desktop) -->
     <section class="section section-alt" id="parcours">
       <div class="container">
         <div class="section-head">
           <span class="section-kicker">Parcours</span>
           <h2 class="section-title">Expériences professionnelles</h2>
-          <p class="section-subtitle">Une progression continue du développement logiciel à la gestion de projet IT et à la Data Science.</p>
+          <p class="section-subtitle">Du développement logiciel à la gestion de projet IT et à la Data Science.</p>
         </div>
 
         <div class="timeline">
           <article class="timeline-item">
             <span class="timeline-period">2022 — Présent</span>
-            <h3 class="timeline-role">Freelance</h3>
-            <p class="timeline-org">Consultant indépendant</p>
-            <p class="timeline-desc">Intégration de logiciels et analyse statistique de données scolaires avec visualisations interactives (Power BI, R Shiny).</p>
+            <div>
+              <h3 class="timeline-heading">Freelance <span class="timeline-org">· Consultant indépendant</span></h3>
+              <p class="timeline-desc">Intégration de logiciels et analyse statistique de données scolaires avec visualisations interactives (Power BI, R Shiny).</p>
+            </div>
           </article>
 
           <article class="timeline-item">
             <span class="timeline-period">Nov. — Déc. 2022</span>
-            <h3 class="timeline-role">Stagiaire Data Analyst</h3>
-            <p class="timeline-org">BEAC</p>
-            <p class="timeline-desc">Création d'un data warehouse des données douanières et développement de tableaux de bord dynamiques (R, Python).</p>
+            <div>
+              <h3 class="timeline-heading">Stagiaire Data Analyst <span class="timeline-org">· BEAC</span></h3>
+              <p class="timeline-desc">Création d'un data warehouse des données douanières et tableaux de bord dynamiques (R, Python).</p>
+            </div>
           </article>
 
           <article class="timeline-item">
             <span class="timeline-period">2020 — 2022</span>
-            <h3 class="timeline-role">Responsable SI</h3>
-            <p class="timeline-org">LEVI SARL</p>
-            <p class="timeline-desc">Conception d'outils internes en Python &amp; Flask, mise en œuvre d'un système biométrique et pilotage de plateforme e-commerce biomédicale.</p>
+            <div>
+              <h3 class="timeline-heading">Responsable SI <span class="timeline-org">· LEVI SARL</span></h3>
+              <p class="timeline-desc">Outils internes en Python &amp; Flask, système biométrique et pilotage de plateforme e-commerce biomédicale.</p>
+            </div>
           </article>
 
           <article class="timeline-item">
             <span class="timeline-period">2018 — 2019</span>
-            <h3 class="timeline-role">Chef de projet</h3>
-            <p class="timeline-org">MPIREN CONSULTING</p>
-            <p class="timeline-desc">Développement d'applications pour la gestion financière d'associations et d'églises (Django, Vue.js, MySQL).</p>
+            <div>
+              <h3 class="timeline-heading">Chef de projet <span class="timeline-org">· MPIREN CONSULTING</span></h3>
+              <p class="timeline-desc">Applications de gestion financière d'associations et d'églises (Django, Vue.js, MySQL).</p>
+            </div>
           </article>
 
           <article class="timeline-item">
             <span class="timeline-period">2017 — 2018</span>
-            <h3 class="timeline-role">Chef de projet</h3>
-            <p class="timeline-org">SOBY CONSULTING</p>
-            <p class="timeline-desc">Déploiement d'infrastructures informatiques et systèmes de vidéosurveillance. Rédaction de documentation technique et formation.</p>
+            <div>
+              <h3 class="timeline-heading">Chef de projet <span class="timeline-org">· SOBY CONSULTING</span></h3>
+              <p class="timeline-desc">Déploiement d'infrastructures informatiques et vidéosurveillance, documentation technique et formation.</p>
+            </div>
           </article>
 
           <article class="timeline-item">
             <span class="timeline-period">2016 — 2017</span>
-            <h3 class="timeline-role">Chef de projet</h3>
-            <p class="timeline-org">AMU Cameroun</p>
-            <p class="timeline-desc">Intégration du logiciel GINFOCIS dans plusieurs hôpitaux de référence au Cameroun. Supervision des équipes terrain.</p>
+            <div>
+              <h3 class="timeline-heading">Chef de projet <span class="timeline-org">· AMU Cameroun</span></h3>
+              <p class="timeline-desc">Intégration de GINFOCIS dans plusieurs hôpitaux de référence au Cameroun et supervision des équipes terrain.</p>
+            </div>
           </article>
 
           <article class="timeline-item">
             <span class="timeline-period">2014 — 2016</span>
-            <h3 class="timeline-role">Développeur / Intégrateur</h3>
-            <p class="timeline-org">AMU Gabon</p>
-            <p class="timeline-desc">Déploiement GINFOCIS dans des centres hospitaliers. Développement web PHP, Windev, CMS.</p>
+            <div>
+              <h3 class="timeline-heading">Développeur / Intégrateur <span class="timeline-org">· AMU Gabon</span></h3>
+              <p class="timeline-desc">Déploiement GINFOCIS dans des centres hospitaliers. Développement web PHP, Windev, CMS.</p>
+            </div>
           </article>
 
           <article class="timeline-item">
             <span class="timeline-period">2011 — 2014</span>
-            <h3 class="timeline-role">Programmeur</h3>
-            <p class="timeline-org">MINHDU</p>
-            <p class="timeline-desc">Support technique, développement logiciel (VB, C), maintenance réseau, administration de base de données.</p>
+            <div>
+              <h3 class="timeline-heading">Programmeur <span class="timeline-org">· MINHDU</span></h3>
+              <p class="timeline-desc">Support technique, développement logiciel (VB, C), maintenance réseau et administration de base de données.</p>
+            </div>
           </article>
         </div>
       </div>
@@ -1619,16 +1836,6 @@
               </div>
               <button type="button" class="copy-btn" data-copy="https://www.linkedin.com/feed/foryou/">Copier</button>
             </div>
-
-            <div class="contact-cta-row">
-              <a class="btn btn-accent" href="https://wa.me/237621602151" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                </svg>
-                <span>Écrire sur WhatsApp</span>
-              </a>
-              <a class="btn btn-outline-light" href="mailto:moundemnsangoupaulleonid@gmail.com">Envoyer un email</a>
-            </div>
           </div>
 
           <form class="contact-form" id="contactForm" novalidate>
@@ -1636,7 +1843,7 @@
 
             <div class="field">
               <label for="senderName">Nom ou organisation</label>
-              <input type="text" id="senderName" name="name" placeholder="Votre nom / entreprise" required />
+              <input type="text" id="senderName" name="name" placeholder="Votre nom / école / entreprise" required />
             </div>
 
             <div class="field">
@@ -1649,8 +1856,16 @@
               <textarea id="senderMessage" name="message" rows="4" placeholder="Décrivez brièvement votre projet ou le poste proposé..." required></textarea>
             </div>
 
-            <button type="submit" class="btn btn-accent btn-full">Préparer l'email</button>
-            <p class="form-note">Ce formulaire ouvre directement votre messagerie avec le message pré-rempli.</p>
+            <div class="form-actions">
+              <button type="button" class="btn btn-whatsapp" id="sendWhatsappBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span>Envoyer sur WhatsApp</span>
+              </button>
+              <button type="submit" class="btn btn-outline-light">Envoyer par email</button>
+            </div>
+            <p class="form-note">Choisissez WhatsApp ou votre messagerie email : votre message est pré-rempli automatiquement.</p>
           </form>
         </div>
       </div>
@@ -1663,6 +1878,12 @@
       <a href="#accueil">Haut de page ↑</a>
     </div>
   </footer>
+
+  <button type="button" class="to-top" id="toTopBtn" aria-label="Revenir en haut de la page" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"></path>
+    </svg>
+  </button>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
@@ -1708,7 +1929,7 @@
         });
       }
 
-      // Bouton Télécharger mon CV (impression / Enregistrer en PDF)
+      // Export PDF via impression A4
       var downloadCvBtn = document.getElementById("downloadCvBtn");
       if (downloadCvBtn) {
         downloadCvBtn.addEventListener("click", function () {
@@ -1716,57 +1937,126 @@
         });
       }
 
-      // Copie email / téléphone
+      // Pré-remplissage de l'objet depuis les cartes Services
+      var subjectInput = document.getElementById("senderSubject");
+      var nameInput = document.getElementById("senderName");
+      document.querySelectorAll(".service-cta[data-subject]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          var subject = link.getAttribute("data-subject") || "";
+          if (subjectInput && subject) {
+            subjectInput.value = subject;
+          }
+          setTimeout(function () {
+            if (nameInput) nameInput.focus({ preventScroll: true });
+          }, 450);
+        });
+      });
+
+      // Copie email / téléphone / lien avec retour visuel sur le bouton
       document.querySelectorAll(".copy-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var value = btn.getAttribute("data-copy") || "";
+          var originalText = btn.textContent;
+          function markCopied() {
+            btn.textContent = "Copié ✓";
+            btn.classList.add("copied");
+            showToast("Copié : " + value);
+            setTimeout(function () {
+              btn.textContent = originalText;
+              btn.classList.remove("copied");
+            }, 1800);
+          }
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(value).then(
-              function () { showToast("Copié : " + value); },
-              function () { showToast(value); }
-            );
+            navigator.clipboard.writeText(value).then(markCopied, function () {
+              showToast(value);
+            });
           } else {
             showToast(value);
           }
         });
       });
 
-      // Lien actif dans la navigation desktop
-      var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-desktop a"));
-      var sections = navLinks.map(function (a) {
+      // Progression de lecture + navigation active (1 seul lien actif) + bouton haut de page
+      var progressBar = document.getElementById("scrollProgress");
+      var toTopBtn = document.getElementById("toTopBtn");
+      var desktopLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-desktop a"));
+      var mobileLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-mobile a"));
+      var sections = desktopLinks.map(function (a) {
         return document.querySelector(a.getAttribute("href"));
       }).filter(Boolean);
 
-      function updateActiveNav() {
-        var pos = window.scrollY + 120;
+      function onScroll() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressBar) {
+          var pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+          progressBar.style.width = pct.toFixed(1) + "%";
+        }
+        if (toTopBtn) {
+          toTopBtn.hidden = scrollTop < 500;
+        }
+
         var current = "";
-        for (var i = 0; i < sections.length; i++) {
-          if (sections[i].offsetTop <= pos) {
-            current = "#" + sections[i].id;
+        if (maxScroll > 0 && scrollTop >= maxScroll - 40 && sections.length > 0) {
+          current = "#" + sections[sections.length - 1].id;
+        } else {
+          var pos = scrollTop + 140;
+          for (var i = 0; i < sections.length; i++) {
+            if (sections[i].offsetTop <= pos) {
+              current = "#" + sections[i].id;
+            }
           }
         }
-        navLinks.forEach(function (a) {
+        desktopLinks.forEach(function (a) {
+          a.classList.toggle("active", a.getAttribute("href") === current);
+        });
+        mobileLinks.forEach(function (a) {
           a.classList.toggle("active", a.getAttribute("href") === current);
         });
       }
-      window.addEventListener("scroll", updateActiveNav, { passive: true });
-      updateActiveNav();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      onScroll();
 
-      // Formulaire -> mailto
+      if (toTopBtn) {
+        toTopBtn.addEventListener("click", function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      // Lecture et validation du formulaire (email ou WhatsApp)
+      function getFormData() {
+        var name = document.getElementById("senderName").value.trim();
+        var subject = document.getElementById("senderSubject").value.trim();
+        var message = document.getElementById("senderMessage").value.trim();
+        if (!name || !subject || !message) {
+          showToast("Veuillez remplir les 3 champs avant d'envoyer.");
+          return null;
+        }
+        return { name: name, subject: subject, message: message };
+      }
+
+      var whatsappBtn = document.getElementById("sendWhatsappBtn");
+      if (whatsappBtn) {
+        whatsappBtn.addEventListener("click", function () {
+          var data = getFormData();
+          if (!data) return;
+          var text = "Bonjour Paul Léonid,\n\nObjet : " + data.subject + "\n" + data.message + "\n\n— " + data.name;
+          var url = "https://wa.me/237621602151?text=" + encodeURIComponent(text);
+          window.open(url, "_blank", "noopener,noreferrer");
+          showToast("Ouverture de WhatsApp…");
+        });
+      }
+
       var form = document.getElementById("contactForm");
       if (form) {
         form.addEventListener("submit", function (e) {
           e.preventDefault();
-          var name = document.getElementById("senderName").value.trim();
-          var subject = document.getElementById("senderSubject").value.trim();
-          var message = document.getElementById("senderMessage").value.trim();
-          if (!name || !subject || !message) {
-            showToast("Veuillez remplir tous les champs.");
-            return;
-          }
-          var body = "Bonjour Paul Léonid,\n\n" + message + "\n\n—\n" + name;
+          var data = getFormData();
+          if (!data) return;
+          var body = "Bonjour Paul Léonid,\n\n" + data.message + "\n\n—\n" + data.name;
           var href = "mailto:moundemnsangoupaulleonid@gmail.com"
-            + "?subject=" + encodeURIComponent(subject)
+            + "?subject=" + encodeURIComponent(data.subject)
             + "&body=" + encodeURIComponent(body);
           window.location.href = href;
           showToast("Ouverture de votre messagerie…");
