@@ -912,6 +912,9 @@
     }
 
     .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       min-height: 36px;
       padding: 6px 12px;
       border-radius: 6px;
@@ -1014,10 +1017,53 @@
       color: #fff;
     }
 
-    .to-top {
+    .contact-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .wa-float {
       position: fixed;
       right: 18px;
       bottom: 18px;
+      z-index: 115;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: #15803d;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(21, 128, 61, 0.35);
+      transition: background-color 0.16s ease, transform 0.15s ease;
+    }
+    .wa-float:hover {
+      background: #166534;
+      transform: translateY(-2px);
+    }
+    .wa-float svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    .wa-float-label {
+      display: none;
+    }
+    @media (min-width: 600px) {
+      .wa-float-label {
+        display: inline;
+      }
+    }
+
+    .to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 76px;
       z-index: 110;
       width: 44px;
       height: 44px;
@@ -1195,6 +1241,8 @@
       .service-cta,
       .contact-form,
       .copy-btn,
+      .contact-actions,
+      .wa-float,
       .to-top,
       .site-footer,
       .toast {
@@ -1348,7 +1396,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
               </svg>
-              <span>WhatsApp : +237 621 60 21 51</span>
+              <span>WhatsApp : +237 6 21 60 21 51</span>
             </a>
             <a href="mailto:moundemnsangoupaulleonid@gmail.com">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1817,9 +1865,12 @@
             <div class="contact-card">
               <div class="contact-card-info">
                 <span class="contact-label">WhatsApp / Téléphone</span>
-                <a class="contact-value" href="https://wa.me/237621602151" target="_blank" rel="noopener noreferrer">+237 621 60 21 51</a>
+                <a class="contact-value" href="https://wa.me/237621602151" target="_blank" rel="noopener noreferrer">+237 6 21 60 21 51</a>
               </div>
-              <button type="button" class="copy-btn" data-copy="+237621602151">Copier</button>
+              <div class="contact-actions">
+                <a class="copy-btn" href="tel:+237621602151">Appeler</a>
+                <button type="button" class="copy-btn" data-copy="+237 6 21 60 21 51">Copier</button>
+              </div>
             </div>
 
             <div class="contact-card">
@@ -1878,6 +1929,13 @@
       <a href="#accueil">Haut de page ↑</a>
     </div>
   </footer>
+
+  <a class="wa-float" href="https://wa.me/237621602151?text=Bonjour%20Paul%20L%C3%A9onid%2C%20je%20souhaite%20%C3%A9changer%20avec%20vous." target="_blank" rel="noopener noreferrer" aria-label="Contacter sur WhatsApp au +237 6 21 60 21 51">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+    </svg>
+    <span class="wa-float-label">WhatsApp</span>
+  </a>
 
   <button type="button" class="to-top" id="toTopBtn" aria-label="Revenir en haut de la page" hidden>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
