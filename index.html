@@ -1001,7 +1001,7 @@
     .site-footer {
       background: #071224;
       color: rgba(255, 255, 255, 0.7);
-      padding: 20px 0 84px;
+      padding: 20px 0;
       font-size: 0.86rem;
     }
 
@@ -1024,48 +1024,46 @@
       flex-shrink: 0;
     }
 
-    .btn-wa-brand {
-      background: #25d366;
-      color: #0b1b34;
-    }
-    .btn-wa-brand:hover {
-      background: #1fb858;
-    }
-
     .wa-float {
       position: fixed;
       right: 18px;
       bottom: 18px;
       z-index: 115;
-      display: grid;
-      place-items: center;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: #25d366;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: #15803d;
       color: #fff;
-      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.42), 0 2px 6px rgba(11, 27, 52, 0.18);
-      transition: background-color 0.16s ease, transform 0.15s ease, box-shadow 0.16s ease;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(21, 128, 61, 0.35);
+      transition: background-color 0.16s ease, transform 0.15s ease;
     }
     .wa-float:hover {
-      background: #1fb858;
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.48), 0 4px 10px rgba(11, 27, 52, 0.2);
-    }
-    .wa-float:focus-visible {
-      outline: 3px solid var(--navy);
-      outline-offset: 3px;
+      background: #166534;
+      transform: translateY(-2px);
     }
     .wa-float svg {
-      width: 28px;
-      height: 28px;
-      display: block;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    .wa-float-label {
+      display: none;
+    }
+    @media (min-width: 600px) {
+      .wa-float-label {
+        display: inline;
+      }
     }
 
     .to-top {
       position: fixed;
-      right: 24px;
-      bottom: 86px;
+      right: 18px;
+      bottom: 76px;
       z-index: 110;
       width: 44px;
       height: 44px;
@@ -1176,9 +1174,6 @@
         flex-direction: row;
         justify-content: space-between;
         text-align: left;
-      }
-      .site-footer {
-        padding: 22px 0;
       }
     }
 
@@ -1397,11 +1392,11 @@
           </div>
 
           <div class="hero-quick-links" aria-label="Contacts directs">
-            <a href="#" data-wa-link target="_blank" rel="noopener noreferrer" aria-label="Contacter sur WhatsApp">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+            <a href="https://wa.me/237621602151" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
               </svg>
-              <span data-wa-text="WhatsApp : ">WhatsApp</span>
+              <span>WhatsApp : +237 6 21 60 21 51</span>
             </a>
             <a href="mailto:moundemnsangoupaulleonid@gmail.com">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1870,20 +1865,13 @@
             <div class="contact-card">
               <div class="contact-card-info">
                 <span class="contact-label">WhatsApp / Téléphone</span>
-                <a class="contact-value" href="#" data-wa-link data-wa-text="" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a class="contact-value" href="https://wa.me/237621602151" target="_blank" rel="noopener noreferrer">+237 6 21 60 21 51</a>
               </div>
               <div class="contact-actions">
-                <a class="copy-btn" href="#" data-wa-tel>Appeler</a>
-                <button type="button" class="copy-btn" data-wa-copy data-copy="">Copier</button>
+                <a class="copy-btn" href="tel:+237621602151">Appeler</a>
+                <button type="button" class="copy-btn" data-copy="+237 6 21 60 21 51">Copier</button>
               </div>
             </div>
-
-            <a class="btn btn-wa-brand btn-full" href="#" data-wa-link data-wa-aria="Me contacter sur WhatsApp au " target="_blank" rel="noopener noreferrer" aria-label="Me contacter sur WhatsApp">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
-              </svg>
-              <span>Me contacter sur WhatsApp</span>
-            </a>
 
             <div class="contact-card">
               <div class="contact-card-info">
@@ -1942,10 +1930,11 @@
     </div>
   </footer>
 
-  <a class="wa-float" href="#" data-wa-link data-wa-aria="Me contacter sur WhatsApp au " target="_blank" rel="noopener noreferrer" aria-label="Me contacter sur WhatsApp">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+  <a class="wa-float" href="https://wa.me/237621602151?text=Bonjour%20Paul%20L%C3%A9onid%2C%20je%20souhaite%20%C3%A9changer%20avec%20vous." target="_blank" rel="noopener noreferrer" aria-label="Contacter sur WhatsApp au +237 6 21 60 21 51">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
     </svg>
+    <span class="wa-float-label">WhatsApp</span>
   </a>
 
   <button type="button" class="to-top" id="toTopBtn" aria-label="Revenir en haut de la page" hidden>
@@ -1959,37 +1948,6 @@
   <script>
     (function () {
       "use strict";
-
-      /* Configuration WhatsApp unique (source de vérité) */
-      var WHATSAPP_CONFIG = {
-        phone: "237621602251",
-        displayPhone: "+237 621 602 251",
-        message: "Bonjour Paul, j'ai vu votre page web et j'aimerais échanger avec vous."
-      };
-
-      function buildWhatsAppUrl(customMessage) {
-        var text = typeof customMessage === "string" ? customMessage : WHATSAPP_CONFIG.message;
-        return "https://wa.me/" + WHATSAPP_CONFIG.phone + "?text=" + encodeURIComponent(text);
-      }
-
-      var defaultWhatsAppUrl = buildWhatsAppUrl();
-      document.querySelectorAll("[data-wa-link]").forEach(function (el) {
-        el.setAttribute("href", defaultWhatsAppUrl);
-        el.setAttribute("target", "_blank");
-        el.setAttribute("rel", "noopener noreferrer");
-        if (el.hasAttribute("data-wa-aria")) {
-          el.setAttribute("aria-label", el.getAttribute("data-wa-aria") + WHATSAPP_CONFIG.displayPhone + " (nouvel onglet)");
-        }
-      });
-      document.querySelectorAll("[data-wa-tel]").forEach(function (el) {
-        el.setAttribute("href", "tel:+" + WHATSAPP_CONFIG.phone);
-      });
-      document.querySelectorAll("[data-wa-text]").forEach(function (el) {
-        el.textContent = el.getAttribute("data-wa-text") + WHATSAPP_CONFIG.displayPhone;
-      });
-      document.querySelectorAll("[data-wa-copy]").forEach(function (el) {
-        el.setAttribute("data-copy", WHATSAPP_CONFIG.displayPhone);
-      });
 
       var yearEl = document.getElementById("year");
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -2142,7 +2100,7 @@
           var data = getFormData();
           if (!data) return;
           var text = "Bonjour Paul Léonid,\n\nObjet : " + data.subject + "\n" + data.message + "\n\n— " + data.name;
-          var url = buildWhatsAppUrl(text);
+          var url = "https://wa.me/237621602151?text=" + encodeURIComponent(text);
           window.open(url, "_blank", "noopener,noreferrer");
           showToast("Ouverture de WhatsApp…");
         });
